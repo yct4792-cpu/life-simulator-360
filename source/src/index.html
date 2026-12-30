@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Life Simulator 360 · 人生模拟器</title>
+<meta name="claude:search" content="Life Simulator 360 (人生模拟器): a phone-friendly 3D life simulation game with a walkable city. The player goes from childhood through school, university, jobs, homes, business, family and retirement, learning about money along the way. Chinese and English.">
+<!--HEAD-->
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="lib/three.min.js"></script>
+<script src="data/people.js"></script>
+<script src="data/credits.js"></script>
+<script src="js/data.js"></script>
+<script src="js/econ.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/events.js"></script>
+<script src="js/people3d.js"></script>
+<script src="js/world.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script>LSUI.boot();</script>
+<script>
+/* If something from outside the game (a host toolbar, a cookie bar) covers the tab bar, grow the bar so the buttons rise above it. */
+(function(){var nav=document.querySelector('nav'),app=document.getElementById('app');if(!nav)return;
+function fix(){nav.style.paddingBottom='';var lift=0;
+nav.querySelectorAll('button').forEach(function(l){var b=l.getBoundingClientRect();
+[[b.left+b.width/2,b.top+b.height/2],[b.left+6,b.top+6],[b.right-6,b.top+6]].forEach(function(pt){
+var el=document.elementFromPoint(pt[0],pt[1]);
+if(el&&!app.contains(el)&&el!==document.body&&el!==document.documentElement){var o=el.getBoundingClientRect();
+if(o.height<window.innerHeight*0.5)lift=Math.max(lift,window.innerHeight-o.top+8);}});});
+lift=Math.min(lift,180);if(lift)nav.style.paddingBottom='calc('+lift+'px + env(safe-area-inset-bottom))';}
+window.addEventListener('load',fix);window.addEventListener('resize',fix);
+[600,1500,3000,6000].forEach(function(t){setTimeout(fix,t);});
+new MutationObserver(function(){setTimeout(fix,300);}).observe(document.body,{childList:true});})();
+</script>
+<!--FOOT-->
+</body>
+</html>

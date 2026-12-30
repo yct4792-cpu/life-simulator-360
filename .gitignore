@@ -1,0 +1,7 @@
+source/app/
+source/dist/
+source/test/
+source/*.zip
+source/src/data/people.js
+source/src/data/credits.js
+__pycache__/

@@ -1,0 +1,4 @@
+const C='ls360-1ff886d6',F=["./", "app.css", "apple-touch-icon.png", "data/LICENSES.txt", "data/credits.js", "data/people.js", "icon-192.png", "icon-512.png", "icon-mask-512.png", "index.html", "js/actions.js", "js/data.js", "js/econ.js", "js/events.js", "js/game.js", "js/people3d.js", "js/ui.js", "js/world.js", "lib/three.min.js", "manifest.webmanifest"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('ls360-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));}return r;}).catch(()=>caches.match(e.request,{ignoreSearch:true})));});
